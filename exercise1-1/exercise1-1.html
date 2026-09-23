@@ -9,7 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="../lib/main-styles.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"></script>
-    <script src="../lib/libraries/p5.min.js"></script>
+    <script src="../lib/p5.js"></script>
   </head>
 
   <body>
@@ -34,10 +34,10 @@
                 category of review.
             </p>
             <h3>A note on using <code>split()</code> for this exercise</h3>
-            <p>To separate the review label from the text, you can use the <a href="https://p5js.org/reference/p5/split" target="_blank"><code>split()</code></a> 
-            function. Unlike the examples shown in class, the review text and label are separated by a tab. To split on a 
+            <p>To separate the review label from the text, you can use the JavaScript <a href="https://www.w3schools.com/jsref/jsref_split.asp" target="_blank"><code>split()</code></a> 
+            method. Unlike the examples shown in class, the review text and label are separated by a tab. To split on a 
             tab, use the tab escape sequence, <code>\t</code>. E.g.</p>
-            <pre>let parts = split(someString, "\t");</pre>
+            <pre>let parts = someString.split("\t");</pre>
             <p>After splitting a line of text, you will need to workout whether the review is positive or negative based 
                 on the value of <code>parts[1]</code>. Remember that <code>parts[1]</code> will be a string, either "1" or "0".
             </p>
