@@ -2,16 +2,14 @@ let foxcat, grass, rock, sand, water;
 let sprites = [];
 let scene;
 
-function preload() {
-    foxcat = loadImage("assets/foxcat.png");
-    grass = loadImage("assets/grass.png");
-    rock = loadImage("assets/rock.png");
-    sand = loadImage("assets/sand.png");
-    water = loadImage("assets/water.png");
-    scene = loadStrings("assets/scene1.txt");
-}
+async function setup() {
+    foxcat = await loadImage("assets/foxcat.png");
+    grass = await loadImage("assets/grass.png");
+    rock = await loadImage("assets/rock.png");
+    sand = await loadImage("assets/sand.png");
+    water = await loadImage("assets/water.png");
+    scene = await loadStrings("assets/scene1.txt");
 
-function setup() {
     createCanvas(300, 300);
     createSprites(scene);
 }
@@ -30,7 +28,29 @@ function draw() {
  * spriteName,xCoordinate,yCoordinate
  */
 function createSprites(tiles) {
-    
+    for (tile of tiles) {
+        let tileData = tile.split(",");
+
+        sprites.push(new Sprite(
+            getSprite(tileData[0]), 
+            parseInt(tileData[1]), 
+            parseInt(tileData[2])
+        ))
+    }
+}
+
+function getSprite(spriteName) {
+    if (spriteName === 'foxcat') {
+        return foxcat;
+    } else if (spriteName === 'grass') {
+        return grass;
+    } else if (spriteName === 'rock') {
+        return rock;
+    } else if (spriteName === 'sand') {
+        return sand;
+    } else if (spriteName === 'water') {
+        return water;
+    }
 }
 
 /**

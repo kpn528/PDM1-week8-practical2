@@ -5,15 +5,13 @@ let sprites = [];
 let placedSprites = [];
 const GRID_SIZE = 20;
 
-function preload() {
-    foxcat = loadImage("assets/foxcat.png");
-    grass = loadImage("assets/grass.png");
-    rock = loadImage("assets/rock.png");
-    sand = loadImage("assets/sand.png");
-    water = loadImage("assets/water.png");
-}
+async function setup() {
+    foxcat = await loadImage("assets/foxcat.png");
+    grass = await loadImage("assets/grass.png");
+    rock = await loadImage("assets/rock.png");
+    sand = await loadImage("assets/sand.png");
+    water = await loadImage("assets/water.png");
 
-function setup() {
     createCanvas(350, 300);
     createSpritePanel();
     save = createButton("Save");
@@ -53,7 +51,19 @@ function mouseClicked() {
  * grass,0,0
  */
 function saveLevel() {
-    
+    let storableData = [];
+
+    for (sprite of placedSprites) {
+        let spriteData = [
+            sprite.getImage(), 
+            sprite.getX(), 
+            sprite.getY()
+        ];
+
+        storableData.push(spriteData.join(","))
+    }
+
+    saveStrings(storableData, "scene3.txt")
 }
 
 /**
